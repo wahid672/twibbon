@@ -8,6 +8,7 @@ import Templates from './pages/Templates'
 import Editor from './pages/Editor'
 import Login from './pages/Login'
 import LoginWithCode from './pages/LoginWithCode'
+import AuthCallback from './pages/AuthCallback'
 import Register from './pages/Register'
 import Profile from './pages/Profile'
 import MyWorks from './pages/MyWorks'
@@ -31,6 +32,7 @@ function App() {
           <Route path="/editor/:templateId" element={<Editor />} />
           <Route path="/login" element={<Login />} />
           <Route path="/login-code" element={<LoginWithCode />} />
+          <Route path="/auth/callback" element={<AuthCallback />} />
           <Route path="/register" element={<Register />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/my-works" element={<MyWorks />} />

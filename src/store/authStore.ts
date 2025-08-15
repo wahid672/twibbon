@@ -12,6 +12,7 @@ interface AuthState {
   signUp: (email: string, password: string, fullName: string) => Promise<{ error: any }>
   signOut: () => Promise<void>
   updateProfile: (updates: Partial<Tables<'profiles'>>) => Promise<{ error: any }>
+  setUser: (userData: any) => void
   initialize: () => Promise<void>
 }
 
@@ -79,6 +80,23 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     }
 
     return { error }
+  },
+
+  setUser: (userData: any) => {
+    // Set user data from custom login (like code verification)
+    set({ 
+      user: userData as User,
+      profile: {
+        id: userData.id,
+        full_name: userData.full_name,
+        avatar_url: userData.avatar_url,
+        bio: null,
+        website: null,
+        location: null,
+        created_at: userData.created_at,
+        updated_at: userData.created_at
+      } as Tables<'profiles'>
+    })
   },
 
   initialize: async () => {

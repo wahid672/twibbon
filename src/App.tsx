@@ -7,9 +7,11 @@ import Home from './pages/Home'
 import Templates from './pages/Templates'
 import Editor from './pages/Editor'
 import Login from './pages/Login'
+import LoginWithCode from './pages/LoginWithCode'
 import Register from './pages/Register'
 import Profile from './pages/Profile'
 import MyWorks from './pages/MyWorks'
+import UploadTemplate from './pages/UploadTemplate'
 
 function App() {
   const { initialize } = useAuthStore()
@@ -28,9 +30,11 @@ function App() {
           <Route path="/templates" element={<Templates />} />
           <Route path="/editor/:templateId" element={<Editor />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/login-code" element={<LoginWithCode />} />
           <Route path="/register" element={<Register />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/my-works" element={<MyWorks />} />
+          <Route path="/upload-template" element={<UploadTemplate />} />
         </Routes>
       </Layout>
     </Router>

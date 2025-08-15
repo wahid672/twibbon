@@ -1,8 +1,8 @@
-import { ReactNode } from 'react'
+import { ReactNode, useState, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '../store/authStore'
-import { Menu, X, User, LogOut, Image, Home, Layers } from 'lucide-react'
-import { useState } from 'react'
+import { Menu, X, User, LogOut, Image, Home, Layers, Upload } from 'lucide-react'
+import { supabase } from '../lib/supabase'
 
 interface LayoutProps {
   children: ReactNode
@@ -13,6 +13,30 @@ export default function Layout({ children }: LayoutProps) {
   const navigate = useNavigate()
   const { user, signOut } = useAuthStore()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [isAdmin, setIsAdmin] = useState(false)
+
+  useEffect(() => {
+    checkAdminStatus()
+  }, [user])
+
+  const checkAdminStatus = async () => {
+    if (!user) {
+      setIsAdmin(false)
+      return
+    }
+
+    try {
+      const { data } = await supabase
+        .from('admin_users')
+        .select('*')
+        .eq('id', user.id)
+        .single()
+      
+      setIsAdmin(!!data)
+    } catch (error) {
+      setIsAdmin(false)
+    }
+  }
 
   const handleSignOut = async () => {
     await signOut()
@@ -28,6 +52,7 @@ export default function Layout({ children }: LayoutProps) {
     ? [
         { name: 'Profil', href: '/profile', icon: User },
         { name: 'Karya Saya', href: '/my-works', icon: Image },
+        ...(isAdmin ? [{ name: 'Upload Template', href: '/upload-template', icon: Upload }] : []),
       ]
     : [
         { name: 'Masuk', href: '/login' },
